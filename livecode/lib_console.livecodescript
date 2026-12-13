@@ -282,7 +282,19 @@ on Con.Tab pIn
    end try
 end Con.Tab
 
--- the one popup on the line's card, plain black on white (colours set on the template before create)
+-- a popup menu's text: white in OXT-Beyond, black in LiveCode (owner, 12 Dec 2026; its background is not ours).
+-- Asked just before every popup command, so a built app gets the colour of the engine it runs in.
+function Con.MenuInk
+   local tErr
+   try
+      if the version contains "Beyond" then return "255,255,255"
+   catch tErr
+      -- the Python window has no "the version"
+   end try
+   return "0,0,0"
+end Con.MenuInk
+
+-- the one popup on the line's card; its text is coloured for the engine each time, just before it pops
 function Con.Pop pIn, pText
    local tCard, tB
    put the long id of the owner of pIn into tCard
@@ -292,8 +304,7 @@ function Con.Pop pIn, pText
    if there is not a button "ConsolePop" of tCard then
       lock messages
       reset the templateButton
-      set the textColor of the templateButton to "0,0,0"
-      set the backgroundColor of the templateButton to "255,255,255"
+      set the foregroundColor of the templateButton to Con.MenuInk()
       set the hiliteColor of the templateButton to "51,153,255"
       set the borderColor of the templateButton to "128,128,128"
       set the style of the templateButton to "menu"
@@ -306,6 +317,8 @@ function Con.Pop pIn, pText
       set the script of button "ConsolePop" of tCard to "on menuPick pItem" & cr & "   Con.Pick the cConIn of me, the menuHistory of me" & cr & "end menuPick"
    end if
    put the long id of button "ConsolePop" of tCard into tB
+   set the foregroundColor of tB to Con.MenuInk()
+   set the backgroundColor of tB to empty
    set the cConIn of tB to pIn
    set the text of tB to pText
    return tB
