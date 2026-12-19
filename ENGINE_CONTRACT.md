@@ -55,6 +55,7 @@ code, not by running xRay; the Box2D editions do not exist yet.
 |---|---|---|---|---|
 | `Scene.ClearAll` | removes every object. Call it first in `Game.OnStart`. | yes | yes | same |
 | `Scene.Objects(pMesh)` | the ids of the living objects, one a line; with a mesh name, only the objects drawn with it. | yes | yes | same |
+| `Scene.ObjectsAt(pX, pY)` | the ids of the objects under a screen point (pixels, as `Game.OnClick` gets them), one a line, the one most likely meant first: something three times smaller before what is round or below it, else the nearest; empty: none there. Inside the outline or within 6 pixels of a line; only what is drawn counts. | yes | yes | same |
 
 ## 3. Meshes
 

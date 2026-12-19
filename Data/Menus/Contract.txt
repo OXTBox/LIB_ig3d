@@ -5,6 +5,7 @@
 handler: ContractMenuPick
 Contract/Scene/Scene.ClearAll
 Contract/Scene/Scene.Objects
+Contract/Scene/Scene.ObjectsAt
 Contract/Mesh/Mesh.New
 Contract/Mesh/Mesh.AddVertex
 Contract/Mesh/Mesh.AddFace
