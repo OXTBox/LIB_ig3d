@@ -40,6 +40,10 @@ Contract/Entity/Entity.SetRotationSpeed
 Contract/Entity/Entity.GetRotationSpeed
 Contract/Entity/Entity.SetVelocity
 Contract/Entity/Entity.GetVelocity
+Contract/Entity/Entity.SetEffect
+Contract/Entity/Entity.GetEffect
+Contract/Entity/Entity.ShownEffect
+Contract/Entity/Entity.ClearEffects
 Contract/Camera/Camera.Reset
 Contract/Camera/Camera.SetPosition
 Contract/Camera/Camera.SetLook

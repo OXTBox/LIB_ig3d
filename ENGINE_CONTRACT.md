@@ -104,6 +104,10 @@ passes it to these calls.
 | `Entity.GetRotationSpeed(pId)` | `rx,ry,rz`. | yes | yes | same |
 | `Entity.SetVelocity pId, pVX, pVY, pVZ` | keeps it moving: units a step, in world directions. The engine moves it each step. Give three numbers only (XT's fifth parameter is broken). | yes | yes | same; the body's speed |
 | `Entity.GetVelocity(pId)` | `vx,vy,vz`. | yes | yes | same |
+| `Entity.SetEffect pWho, pEffect, pSettings` | a glow, a shadow ... on what is drawn. pWho: an id, `"kind:Rock"` (every object drawn with that mesh), `"all"`, or `"words"`, `"shots"`, `"particles"`. pEffect: `outerGlow`, `innerGlow`, `colorOverlay`, `innerShadow`, `dropShadow`, `blendLevel`. pSettings: `"size=8;color=255,0,0"` (the rest standard), an array, `"on"`, `"off"`, or empty (not set here any more). An object's own wins over its kind's, the kind's over all. `the result` says why not. | yes | remembered, not drawn | same |
+| `Entity.GetEffect(pWho, pEffect)` | what was set for exactly this one, as text; empty when nothing was. | yes | yes | same |
+| `Entity.ShownEffect(pWho, pEffect)` | what counts for it: its own, else its kind's, else everyone's; empty when it has none. | yes | yes | same |
+| `Entity.ClearEffects pWho` | takes its effects off; empty pWho: every effect of every one. | yes | yes | same |
 
 ## 5. The camera
 
