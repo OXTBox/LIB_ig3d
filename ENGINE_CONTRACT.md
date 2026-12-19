@@ -108,6 +108,10 @@ passes it to these calls.
 | `Entity.GetEffect(pWho, pEffect)` | what was set for exactly this one, as text; empty when nothing was. | yes | yes | same |
 | `Entity.ShownEffect(pWho, pEffect)` | what counts for it: its own, else its kind's, else everyone's; empty when it has none. | yes | yes | same |
 | `Entity.ClearEffects pWho` | takes its effects off; empty pWho: every effect of every one. | yes | yes | same |
+| `Entity.SetGraphic pWho, pProp, pValue` | a property of the line graphic it is drawn with. pWho as for Entity.SetEffect. pProp: `label`; `opaque`, `visible`, `disabled`, `showName`, `antialiased`, `startArrow`, `endArrow`, `markerDrawn`, `markerFilled` (true / false); `lineSize`, `markerLineSize` (0 to 100); `dashes` (`"8,4"` or `"none"`). pValue empty: not set here any more. An object's own wins over its kind's, the kind's over all. An object with a name, an arrow or opaque is drawn in a graphic of its own (slower). `visible` false only hides it: it still moves and is still hit. `the result` says why not. | yes | remembered, not drawn | same |
+| `Entity.GetGraphic(pWho, pProp)` | what was set for exactly this one; empty when nothing was. | yes | yes | same |
+| `Entity.ShownGraphic(pWho, pProp)` | what counts for it: its own, else its kind's, else everyone's, else the standard. `"name"`: its id, or its kind. | yes | yes | same |
+| `Entity.ClearGraphic pWho` | takes its properties off; empty pWho: every property of every one. | yes | yes | same |
 
 ## 5. The camera
 

@@ -44,6 +44,10 @@ Contract/Entity/Entity.SetEffect
 Contract/Entity/Entity.GetEffect
 Contract/Entity/Entity.ShownEffect
 Contract/Entity/Entity.ClearEffects
+Contract/Entity/Entity.SetGraphic
+Contract/Entity/Entity.GetGraphic
+Contract/Entity/Entity.ShownGraphic
+Contract/Entity/Entity.ClearGraphic
 Contract/Camera/Camera.Reset
 Contract/Camera/Camera.SetPosition
 Contract/Camera/Camera.SetLook
