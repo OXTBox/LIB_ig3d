@@ -49,6 +49,9 @@ Contract/Entity/Entity.SetGraphic
 Contract/Entity/Entity.GetGraphic
 Contract/Entity/Entity.ShownGraphic
 Contract/Entity/Entity.ClearGraphic
+Contract/Entity/Entity.SetShape
+Contract/Entity/Entity.GetShape
+Contract/Entity/Entity.ClearShape
 Contract/Camera/Camera.Reset
 Contract/Camera/Camera.SetPosition
 Contract/Camera/Camera.SetLook
