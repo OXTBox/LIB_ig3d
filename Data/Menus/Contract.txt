@@ -15,6 +15,7 @@ Contract/Mesh/Mesh.Get
 Contract/Mesh/Mesh.Has
 Contract/Mesh/Mesh.Transform
 Contract/Mesh/Mesh.Merge
+Contract/Mesh/Mesh.Drawn
 Contract/Mesh/Mesh.Box
 Contract/Mesh/Mesh.Prism
 Contract/Mesh/Mesh.Pyramid
