@@ -1316,3 +1316,51 @@ function Game.FindFile pPath
    if there is a file tTry then return tTry
    return empty
 end Game.FindFile
+
+######################################################################################
+## THE LINE LETTERS (20 Dec 2026, tube fo-03): one table for every program, LIB_FONT/Data/Scripts/GUI/Text/letters.txt.
+##   VectorText.Table()               the signs: an array, [sign] = its strokes ("06 20 46|03 43"); other scripts draw with it too
+##   VectorText.UseFolders pLines     folders to read letters.txt from, a line each, the last one wins (a test; empty: the usual two)
+## First the copy built into the engine, then our file, then the user's own (Documents/Vibecode3D/Data/Scripts/GUI/Text). The files
+## are read once; what is missing is left as it was.
+
+local sLetterFolders, sLetterText
+
+command VectorText.UseFolders pLines
+   put pLines into sLetterFolders
+   put empty into sLetterText
+   VectorText.Init
+end VectorText.UseFolders
+
+on VectorText.Init
+   local tLine, tFiles, tFile, tErr
+   Vibe.Orig.VectorText.Init
+   if sLetterText is empty then
+      put "#" & return into sLetterText
+      if sLetterFolders is empty then
+         try
+            put Game.FindFile("LIB_FONT/Data/Scripts/GUI/Text/letters.txt") into tFile
+         catch tErr
+            put empty into tFile
+         end try
+         put tFile & return & specialFolderPath("documents") & "/Vibecode3D/Data/Scripts/GUI/Text/letters.txt" into tFiles
+      else
+         repeat for each line tLine in sLetterFolders
+            put tLine & "/letters.txt" & return after tFiles
+         end repeat
+      end if
+      repeat for each line tFile in tFiles
+         if tFile is not empty and there is a file tFile then put Shape.ReadScript(tFile) & return after sLetterText
+      end repeat
+   end if
+   set the itemDelimiter to tab
+   repeat for each line tLine in sLetterText
+      if char 1 of tLine is "#" or item 1 of tLine is not an integer then next repeat
+      if matchText(item 2 of tLine, "^[0-9]{2}([ |][0-9]{2})+$") then put item 2 of tLine into sFont[numToCodepoint(item 1 of tLine)]
+   end repeat
+end VectorText.Init
+
+function VectorText.Table
+   if sFont is not an array then VectorText.Init
+   return sFont
+end VectorText.Table
