@@ -57,7 +57,7 @@ call	Camera	Camera.SetLook	Camera.SetLook pYaw, pPitch, pRoll	no	yes		pYaw	turns
 call	Camera	Camera.ScreenToFloor	Camera.ScreenToFloor(pX, pY, pFloorY)	yes	yes	Engine.ScreenToFloor	pX	the place on the level floor y = pFloorY (units) under a screen point: x z (a space between), or empty when that point looks at the sky.
 call	Camera	Camera.WorldToScreen	Camera.WorldToScreen(pX, pY, pZ)	yes	yes		pX	where a world point shows on the screen: x,y in pixels, or empty when it is behind the camera.
 call	Engine	Engine.Info	Engine.Info(pKey)	yes	yes		pKey	"stepMS": 33. "simTick": steps since the engine started. "projection": k,offX,offY: a point x,y,z in front of an unturned camera shows at screen x*k/z + offX, y*k/z + offY. "fps", "playing", "paused". Any other key: empty.
-call	Engine	Engine.Has	Engine.Has(pFeature)	yes	yes		pFeature	true when this edition has an optional part: "physics", "sound", "models". A game asks before using an optional part and plays on without it.
+call	Engine	Engine.Has	Engine.Has(pFeature)	yes	yes		pFeature	true when this edition has an optional part: "physics", "sound", "music", "models", "markers" (a graphic's marker is really drawn, so many small things can be one graphic with a point each: Dot Maze; the Game Player on XT). A game asks before using an optional part and plays on without it.
 call	Engine	Engine.Mouse	Engine.Mouse()	yes	yes			x,y,down: the mouse in the view's pixels, and true while its button is held. Empty when there is no mouse (a test, gNoMouse).
 call	View	View.UsePreset	View.UsePreset pName	no	yes		pName	the look: 1983, Arcade, Fast, Vectrex (line colour, glow, far lines fading).
 call	View	View.NextPreset	View.NextPreset()	yes	yes			the name of the look after the current one (pass it to View.UsePreset).
@@ -96,5 +96,7 @@ message	Game	Game.OnStop	Game.OnStop	no	yes			when the game ends or the window c
 message	Game	Game.OnPause	Game.OnPause	no	yes			when the game is paused.
 message	Game	Game.OnResume	Game.OnResume	no	yes			when it goes on.
 message	Game	Game.OnClick	Game.OnClick pX, pY, pButton	no	yes		pX	a mouse click in the view: screen pixels; button 1 left, 3 right. Not sent while paused.
+message	Game	Game.OnMenuAim	Game.OnMenuAim pX, pY	no	planned		pX	a menu with "shots on" lies over the game (LIB_SCREENS): the mouse is at that place of the view (pixels), before every step. Turn what shoots to it. Both empty, once: the player steers again. Only games that can (Rock Field, 21 Dec 2026).
+message	Game	Game.OnMenuShot	Game.OnMenuShot pX, pY, pId	no	planned		pX	the word at that place was clicked: shoot there, and when the shot is there dispatch "Menu.ShotLands" to me with pId. The word is then picked; after 0.9 s it is picked anyway.
 message	Game	Game.OnKill	Game.OnKill pId, pX, pY, pZ	no	yes		pId	the laser destroyed an object: its id (already gone) and where it was hit (units).
 message	Collision	Collision.Hit	Collision.Hit pA, pB	no	yes		pA	two objects touch and a rule covers them. If the game does not answer, any of the two with hp is destroyed.
