@@ -96,7 +96,7 @@ message	Game	Game.OnStop	Game.OnStop	no	yes			when the game ends or the window c
 message	Game	Game.OnPause	Game.OnPause	no	yes			when the game is paused.
 message	Game	Game.OnResume	Game.OnResume	no	yes			when it goes on.
 message	Game	Game.OnClick	Game.OnClick pX, pY, pButton	no	yes		pX	a mouse click in the view: screen pixels; button 1 left, 3 right. Not sent while paused.
-message	Game	Game.OnMenuAim	Game.OnMenuAim pX, pY	no	planned		pX	a menu with "shots on" lies over the game (LIB_SCREENS): the mouse is at that place of the view (pixels), before every step. Turn what shoots to it. Both empty, once: the player steers again. Only games that can (Rock Field, 21 Dec 2026).
+message	Game	Game.OnMenuAim	Game.OnMenuAim pX, pY	no	planned		pX	a menu with "shots on" lies over the game (LIB_SCREENS): the mouse is at that place of the view (pixels), before every step. Turn what shoots to it. Both empty, once: the player steers again. Only games that can (Rock Field, City Shield, Bat Duel, Squad Buggy; 21 Dec 2026).
 message	Game	Game.OnMenuShot	Game.OnMenuShot pX, pY, pId	no	planned		pX	the word at that place was clicked: shoot there, and when the shot is there dispatch "Menu.ShotLands" to me with pId. The word is then picked; after 0.9 s it is picked anyway.
 message	Game	Game.OnKill	Game.OnKill pId, pX, pY, pZ	no	yes		pId	the laser destroyed an object: its id (already gone) and where it was hit (units).
 message	Collision	Collision.Hit	Collision.Hit pA, pB	no	yes		pA	two objects touch and a rule covers them. If the game does not answer, any of the two with hp is destroyed.

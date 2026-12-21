@@ -210,7 +210,7 @@ A game is one card script. It answers these; all are optional except `Game.OnSta
 | `Game.OnPause` | when the game is paused. | yes | yes | same |
 | `Game.OnResume` | when it goes on. | yes | yes | same |
 | `Game.OnClick pX, pY, pButton` | a mouse click in the view: screen pixels; button 1 left, 3 right. Not sent while paused. | yes | host | same |
-| `Game.OnMenuAim pX, pY` | a menu with "shots on" lies over the game (LIB_SCREENS): the mouse is at that place of the view (pixels), before every step. Turn what shoots to it. Both empty, once: the player steers again. Only games that can (Rock Field, 21 Dec 2026). | the Menu Screen Maker | - | - |
+| `Game.OnMenuAim pX, pY` | a menu with "shots on" lies over the game (LIB_SCREENS): the mouse is at that place of the view (pixels), before every step. Turn what shoots to it. Both empty, once: the player steers again. Only games that can (Rock Field, City Shield, Bat Duel, Squad Buggy; 21 Dec 2026). | the Menu Screen Maker | - | - |
 | `Game.OnMenuShot pX, pY, pId` | the word at that place was clicked: shoot there, and when the shot is there `dispatch "Menu.ShotLands" to me with pId`. The word is then picked; after 0.9 s it is picked anyway. | the Menu Screen Maker | - | - |
 | `Game.OnKill pId, pX, pY, pZ` | the laser destroyed an object: its id (already gone) and where it was hit (units). | yes | yes | same |
 | `Collision.Hit pA, pB` | two objects touch and a rule covers them. If the game does not answer, any of the two with `hp` is destroyed. | yes | yes | must send the same pairs |
