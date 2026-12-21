@@ -134,7 +134,7 @@ passes it to these calls.
 |---|---|---|---|---|
 | `Engine.Info(pKey)` | `"stepMS"`: 33. `"simTick"`: steps since the engine started. `"projection"`: `k,offX,offY`: a point x,y,z in front of an unturned camera shows at screen `x*k/z + offX`, `y*k/z + offY`. `"fps"`, `"playing"`, `"paused"`. Any other key: empty. | yes | yes | same |
 | `Engine.Info("edition")` | `XT`, `xRay`, `Box2DXT` or `xRayBox` (the same call as above with a new key; empty `gV3DEdition` means XT; the xt3d bench says xRay). | yes | yes | same |
-| `Engine.Has(pFeature)` | true when this edition has an optional part: `"physics"`, `"sound"`, `"models"`. A game asks before using an optional part and plays on without it. | yes | yes | same |
+| `Engine.Has(pFeature)` | true when this edition has an optional part: `"physics"`, `"sound"`, `"music"`, `"models"`, `"markers"` (a graphic's marker is really drawn, so many small things can be one graphic with a point each: Dot Maze; the Game Player on XT). A game asks before using an optional part and plays on without it. | yes | yes | same |
 | `Engine.Mouse()` | `x,y,down`: the mouse in the view's pixels, and true while its button is held. Empty when there is no mouse (a test, `gNoMouse`). | yes | yes | same |
 | `View.UsePreset pName` | the look: `1983`, `Arcade`, `Fast`, `Vectrex` (line colour, glow, far lines fading). | yes | host | same |
 | `View.NextPreset()` | the name of the look after the current one (pass it to `View.UsePreset`). | yes | yes | same |
