@@ -7923,7 +7923,7 @@ command Lib.Load pName
    if there is not a card tCard of tMain then return "No card" && tCard
    put the script of card tCard of tMain into tLib
    put the defaultStack into tOldDefault
-   if tStack is among the lines of the stacks in use then stop using stack tStack
+   if tStack is among the lines of the stacksInUse then stop using stack tStack
    if there is not a stack tStack then
       reset the templateStack
       set the visible of the templateStack to false
@@ -7955,7 +7955,7 @@ end Lib.LoadAll
 
 command Lib.Unload pName
    put "LIB_" & pName & "_SCRIPT" into tStack
-   if tStack is among the lines of the stacks in use then stop using stack tStack
+   if tStack is among the lines of the stacksInUse then stop using stack tStack
    -- destroyStack is true, so closing frees it from memory.
    if there is a stack tStack then close stack tStack
 end Lib.Unload
